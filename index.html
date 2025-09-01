@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work & XP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Partie gauche : personnage et quêtes -->
+    <div class="left">
+        <p>💰 Pièces : <span id="coins-display">0</span></p>
+      <h1>⚔️ Work & XP ⚔️</h1>
+      <p id="welcome">Bienvenue, Héros !</p>
+
+      <div class="character">
+        <img src="https://cdn-icons-png.flaticon.com/512/3275/3275462.png" alt="Héros" id="hero">
+        <p id="level">Niveau : 1</p>
+      </div>
+
+      <div class="xp-bar">
+        <div id="xp-progress"></div>
+      </div>
+      <p id="xp-text">XP : 0 / 100</p>
+
+      <div class="quests">
+        <h2>📜 Quêtes</h2>
+        <div id="quest-list"></div>
+      </div>
+    </div>
+
+    <!-- Partie droite : ajout de quête -->
+    <div class="right">
+      <h2>➕ Ajouter une quête</h2>
+      <input type="text" id="quest-name" placeholder="Nom de la quête">
+
+      <!-- Menu déroulant pour choisir la catégorie -->
+      <select id="quest-category">
+        <option value="50">Réviser (+50 XP)</option>
+        <option value="30">Exercices (+30 XP)</option>
+        <option value="40">DM (+40 XP)</option>
+        <option value="30">Exposé (+30 XP)</option>
+      </select>
+
+      <button onclick="addQuest()">Ajouter</button>
+    </div>
+
+  </div>
+
+  <!-- Overlay animation de level up -->
+  <div id="levelup-overlay" style="display:none;">
+    <h1 id="levelup-text"></h1>
+    <div class="levelup-xp-bar">
+      <div id="levelup-progress"></div>
+    </div>
+    <canvas id="levelup-canvas"></canvas>
+  </div>
+
+  <div class="map">
+    <h2>🗺️ Carte de progression</h2>
+    <div class="zones" id="zones-container">
+      <!-- Zones générées par JS -->
+    </div>
+  </div>
+
+  <!-- Overlay ville / map -->
+  <div id="town-overlay" style="display:none;">
+    <h1 id="town-name"></h1>
+    <div id="town-content"></div>
+    <button onclick="closeTown()">Retour à la carte</button>
+  </div>
+
+  <div class="stats">
+    <h2>💪 Stats du Héros</h2>
+    <p>Force : <span id="stat-force">10</span></p>
+    <p>Intelligence : <span id="stat-intelligence">10</span></p>
+    <p>Vitesse : <span id="stat-speed">10</span></p>
+  </div>
+
+  <div id="minigame-overlay" style="display:none;">
+    <h2 id="minigame-title">Combat contre le monstre !</h2>
+    <div id="monster" data-hp="10">👾</div>
+    <p id="minigame-info">HP du monstre : <span id="monster-hp">10</span></p>
+    <button onclick="closeMiniGame()">Abandonner</button>
+  </div>
+
+  <div id="achievements-container">
+    <h3>🎖️ Succès</h3>
+    <div id="achievements-list"></div>
+  </div>
+
+  <div id="game-messages" class="messages"></div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>

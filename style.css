@@ -1,0 +1,398 @@
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(to bottom, #1e1e2f, #2c2c54);
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.left, .right {
+  background: #2e2e4d;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.left {
+  flex: 2;
+  margin-right: 20px;
+}
+
+.right {
+  flex: 1;
+}
+
+.character img {
+  width: 120px;
+}
+
+.xp-bar {
+  background: #444;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+  height: 25px;
+}
+
+#xp-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #4caf50, #8bc34a);
+  transition: width 0.5s;
+}
+
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #ff9800;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e68900;
+}
+
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 90%;
+}
+
+/* Formulaire côté droit */
+.right input,
+.right select,
+.right button {
+  width: 90%;
+  display: block;
+  margin: 10px auto;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+/* Input nom de quête */
+.right input {
+  background-color: #3b3b6e;
+  color: #fff;
+}
+
+/* Select catégorie */
+.right select {
+  background-color: #4b4bbf;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Bouton Ajouter */
+.right button {
+  background: linear-gradient(45deg, #ff9800, #ffc107);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.right button:hover {
+  background: linear-gradient(45deg, #e68900, #ffb300);
+  transform: scale(1.05);
+}
+
+/* Style des quêtes avec catégories colorées */
+#quest-list p {
+  background-color: #3b3b6e;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#quest-list p button {
+  background-color: #4caf50;
+  padding: 5px 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  color: white;
+}
+
+#quest-list p button:hover {
+  background-color: #45a049;
+  transform: scale(1.1);
+}
+
+/* Overlay fullscreen */
+#levelup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30,30,50,0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+#levelup-overlay h1 {
+  font-size: 60px;
+  color: #ffeb3b;
+  text-shadow: 2px 2px 10px #000;
+  margin-bottom: 30px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.levelup-xp-bar {
+  width: 70%;
+  height: 30px;
+  background-color: #333;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+#levelup-progress {
+  width: 0%;
+  height: 20px;
+  background-color: gold;
+}
+
+
+#levelup-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* pour que les clics passent */
+}
+
+/* Carte et zones */
+.map {
+  margin-top: 20px;
+}
+
+.zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zone {
+  padding: 12px 18px;
+  border-radius: 8px;
+  background-color: #555; /* bloqué */
+  color: #ccc;
+  font-weight: bold;
+  text-align: center;
+  cursor: not-allowed;
+  transition: 0.3s;
+}
+
+.zone.unlocked {
+  background-color: #4caf50; /* débloqué */
+  color: white;
+  cursor: pointer;
+}
+
+#town-overlay {
+  position: fixed;
+  top:0; left:0;
+  width: 100%; height: 100%;
+  background-color: rgba(20,20,40,0.95);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  color: #fff;
+  overflow: hidden;
+}
+
+#town-name {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px #000;
+}
+
+#town-content {
+  width: 80%;
+  height: 60%;
+  background-color: #2e2e4d;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Petites animations RPG : étoiles et lumières */
+.star {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: gold;
+  border-radius: 50%;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  50% { transform: translateY(-20px) scale(1.2); opacity:0.8; }
+  100% { transform: translateY(0) scale(1); opacity:1; }
+}
+
+
+#town-overlay button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff9800;
+  color: white;
+  cursor: pointer;
+}
+
+
+.stats {
+  margin-top: 20px;
+  background-color: #2e2e4d;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.stats p {
+  margin: 5px 0;
+}
+
+
+#minigame-overlay {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color:#fff;
+  font-size: 24px;
+  z-index: 1000;
+}
+
+#monster {
+  font-size: 80px;
+  cursor: pointer;
+  margin: 20px;
+  transition: transform 0.1s;
+}
+
+#monster:active {
+  transform: scale(1.2);
+}
+
+#minigame-info {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+#game-messages {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 250px;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+
+.message {
+  background-color: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #000;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: slideFadeIn 0.5s forwards, slideFadeOut 0.5s forwards 2.5s;
+}
+
+@keyframes slideFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideFadeOut {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+.message.success { background-color: #4caf50; }  /* victoire */
+.message.error { background-color: #f44336; }    /* erreur */
+.message.info { background-color: #2196f3; }     /* info générale */
+
+.achievement-item {
+  padding: 8px 12px;
+  margin: 6px 0;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4em;
+}
+
+.achievement-item strong {
+  font-size: 15px;
+}
+
+.achievement-item small {
+  display: block;
+  font-size: 12px;
+  color: #bbb;
+}
+
+.achievement-progress {
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #444;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, gold, orange);
+  transition: width 0.4s ease;
+}
+
